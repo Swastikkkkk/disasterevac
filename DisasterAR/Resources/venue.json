@@ -1,0 +1,26 @@
+{
+  "name": "Demo College Block - Level 1",
+  "waypoints": [
+    { "id": "L1_ENTRANCE",  "x": 0.0,  "y": 0.0,  "level": 1, "heading": 0,   "kind": "gate",     "label": "Main Entrance" },
+    { "id": "L1_J1",        "x": 0.0,  "y": 8.0,  "level": 1, "heading": 0,   "kind": "junction", "label": "Lobby Junction" },
+    { "id": "L1_J2",        "x": 10.0, "y": 8.0,  "level": 1, "heading": 90,  "kind": "junction", "label": "East Corridor" },
+    { "id": "L1_J3",        "x": -10.0,"y": 8.0,  "level": 1, "heading": 270, "kind": "junction", "label": "West Corridor" },
+    { "id": "L1_R201",      "x": 14.0, "y": 8.0,  "level": 1, "heading": 90,  "kind": "room",     "label": "Room 201" },
+    { "id": "L1_R204",      "x": 14.0, "y": 14.0, "level": 1, "heading": 90,  "kind": "room",     "label": "Room 204" },
+    { "id": "L1_WASH",      "x": -14.0,"y": 8.0,  "level": 1, "heading": 270, "kind": "washroom", "label": "Washroom" },
+    { "id": "L1_STAIR",     "x": 10.0, "y": 14.0, "level": 1, "heading": 90,  "kind": "stair",    "label": "Stairwell A" },
+    { "id": "L1_EXIT_N",    "x": 0.0,  "y": 20.0, "level": 1, "heading": 0,   "kind": "exit",     "label": "North Emergency Exit" },
+    { "id": "L1_EXIT_W",    "x": -14.0,"y": 2.0,  "level": 1, "heading": 270, "kind": "exit",     "label": "West Emergency Exit" }
+  ],
+  "edges": [
+    { "from": "L1_ENTRANCE", "to": "L1_J1",     "distance": 8.0,  "isStairs": false },
+    { "from": "L1_J1",       "to": "L1_J2",     "distance": 10.0, "isStairs": false },
+    { "from": "L1_J1",       "to": "L1_J3",     "distance": 10.0, "isStairs": false },
+    { "from": "L1_J1",       "to": "L1_EXIT_N", "distance": 12.0, "isStairs": false },
+    { "from": "L1_J2",       "to": "L1_R201",   "distance": 4.0,  "isStairs": false },
+    { "from": "L1_J2",       "to": "L1_STAIR",  "distance": 6.0,  "isStairs": false },
+    { "from": "L1_STAIR",    "to": "L1_R204",   "distance": 4.0,  "isStairs": false },
+    { "from": "L1_J3",       "to": "L1_WASH",   "distance": 4.0,  "isStairs": false },
+    { "from": "L1_J3",       "to": "L1_EXIT_W", "distance": 8.0,  "isStairs": false }
+  ]
+}

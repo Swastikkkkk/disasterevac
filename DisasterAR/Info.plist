@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSCameraUsageDescription</key>
+    <string>Camera is used to scan location QR codes and show AR evacuation arrows.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Shares hazard alerts with nearby phones so everyone reroutes to safety — works offline, no internet.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_disaster-haz._tcp</string>
+        <string>_disaster-haz._udp</string>
+    </array>
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>arkit</string>
+    </array>
+    <key>UILaunchScreen</key>
+    <dict/>
+</dict>
+</plist>

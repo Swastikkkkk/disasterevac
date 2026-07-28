@@ -1,0 +1,21 @@
+# Xcode / macOS build artifacts
+# NOTE: if you create the .xcodeproj manually (not via XcodeGen), remove the next line so it's committed.
+*.xcodeproj
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
+*.ipa
+*.dSYM.zip
+Pods/
+.build/
+.swiftpm/
+
+# Generated QR images
+qr_codes/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

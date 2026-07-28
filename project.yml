@@ -1,0 +1,26 @@
+name: DisasterAR
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  DisasterAR:
+    type: application
+    platform: iOS
+    sources:
+      - DisasterAR
+    info:
+      path: DisasterAR/Info.plist
+      properties:
+        NSCameraUsageDescription: "Camera is used to scan location QR codes and show AR evacuation arrows."
+        NSLocalNetworkUsageDescription: "Shares hazard alerts with nearby phones so everyone reroutes to safety — works offline, no internet."
+        NSBonjourServices: ["_disaster-haz._tcp", "_disaster-haz._udp"]
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arkit]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.DisasterAR
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: 1
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic

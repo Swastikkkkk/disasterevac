@@ -1,4 +1,4 @@
-# DisasterAR — Offline AR Evacuation Guide 🔥🧭
+# DisasterAR: offline AR evacuation guide
 
 Infrastructure-free indoor evacuation navigation for iPhone. **Works 100% offline** —
 no WiFi, no cell data, no beacons, no cloud. Uses **printed QR codes** as position anchors,

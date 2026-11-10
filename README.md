@@ -8,12 +8,12 @@ so it steers you *around* fire/collapse to the nearest **safe** exit.
 ## Why it works with no network
 | Feature | Tech | Needs network? |
 |---|---|---|
-| Camera position tracking | ARKit world tracking (visual-inertial) | ❌ on-device |
-| Knowing exactly where you are | QR scan (Vision framework) | ❌ on-device |
-| Shortest safe route | A\* over bundled graph | ❌ on-device |
-| AR arrows | RealityKit | ❌ on-device |
-| Voice guidance (for smoke) | AVSpeechSynthesizer | ❌ on-device |
-| Venue map | bundled `venue.json` (<5 MB) | ❌ shipped in app |
+| Camera position tracking | ARKit world tracking (visual-inertial) | No, on-device |
+| Knowing exactly where you are | QR scan (Vision framework) | No, on-device |
+| Shortest safe route | A\* over bundled graph | No, on-device |
+| AR arrows | RealityKit | No, on-device |
+| Voice guidance (for smoke) | AVSpeechSynthesizer | No, on-device |
+| Venue map | bundled `venue.json` (<5 MB) | No shipped in app |
 
 The only novelty vs. the stadium concept: hazards block nodes, and A\* **re-routes live**
 (`HazardStore` → Combine → `recomputeRoute`). Mark "fire here" and the arrows change.

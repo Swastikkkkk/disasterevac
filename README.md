@@ -1,73 +1,66 @@
-# DisasterAR: offline AR evacuation guide
+# DisasterAR
 
-Infrastructure-free indoor evacuation navigation for iPhone. **Works 100% offline** —
-no WiFi, no cell data, no beacons, no cloud. Uses **printed QR codes** as position anchors,
-**ARKit** for tracking, on-device **A\*** for routing, and **dynamic hazard-aware re-routing**
-so it steers you *around* fire/collapse to the nearest **safe** exit.
+Indoor evacuation for iPhone that works with no internet. Scan a printed QR code on the wall and AR arrows lead you to the nearest safe exit. If someone reports a fire on the way, every nearby phone routes around it.
 
-## Why it works with no network
-| Feature | Tech | Needs network? |
+No Wi-Fi network, no mobile data, no beacons and no server.
+
+## How it works
+
+| Part | How | Runs on |
 |---|---|---|
-| Camera position tracking | ARKit world tracking (visual-inertial) | No, on-device |
-| Knowing exactly where you are | QR scan (Vision framework) | No, on-device |
-| Shortest safe route | A\* over bundled graph | No, on-device |
-| AR arrows | RealityKit | No, on-device |
-| Voice guidance (for smoke) | AVSpeechSynthesizer | No, on-device |
-| Venue map | bundled `venue.json` (<5 MB) | No shipped in app |
+| Finding where you are | Scans a QR code (Vision), then tracks movement (ARKit) | The phone |
+| Finding the way out | A\* over a map of the building, skipping blocked points | The phone |
+| Showing the way | AR arrows (RealityKit) and spoken directions for smoke (AVSpeechSynthesizer) | The phone |
+| Sharing a hazard | Phone to phone over Bluetooth and peer-to-peer Wi-Fi (MultipeerConnectivity) | Nearby phones |
+| The building map | `venue.json`, inside the app | The phone |
 
-The only novelty vs. the stadium concept: hazards block nodes, and A\* **re-routes live**
-(`HazardStore` → Combine → `recomputeRoute`). Mark "fire here" and the arrows change.
+When someone marks a point as unsafe, that point is removed from the map, the route is worked out again, and the report goes out to nearby phones.
 
-## How to run (on a Mac — can't build on Windows)
-You develop on Windows and push to GitHub; build/run happens on macOS + Xcode.
+## Run it
 
-1. On the Mac: `git clone <your-repo>`
-2. Open **Xcode 15+**. `File ▸ New ▸ Project ▸ iOS App` named **DisasterAR**
-   (SwiftUI lifecycle, Swift). *Or* use XcodeGen (see below) to skip manual setup.
-3. Delete the template `ContentView.swift`/`App.swift`, then **drag the `DisasterAR/` source
-   folder** into the project navigator → check *"Copy items if needed"* and your app target.
-4. Make sure `Resources/venue.json` is in **Target ▸ Build Phases ▸ Copy Bundle Resources**.
-5. In the target's **Info** tab, confirm `NSCameraUsageDescription` exists (see `Info.plist`).
-6. **Plug in a real iPhone** (ARKit does NOT work in the Simulator — needs a real camera).
-   Select it as the run destination, set your Team under *Signing & Capabilities*, press ▶.
+You need a Mac with Xcode 15 or newer and a real iPhone on iOS 16 or later. ARKit doesn't run in the Simulator.
 
-### Optional: generate the Xcode project automatically
-Install [XcodeGen](https://github.com/yonwoo9/XcodeGen) and run `xcodegen` in this folder
-(uses `project.yml`). Then open `DisasterAR.xcodeproj`.
+```bash
+brew install xcodegen
+git clone https://github.com/Swastikkkkk/disasterevac.git
+cd disasterevac
+xcodegen
+open DisasterAR.xcodeproj
+```
+
+In Xcode, set your team and a bundle ID of your own under **Signing & Capabilities**, pick your iPhone and press **Run**.
 
 ## Try the demo
-1. Generate QR codes for each waypoint. Each QR's text is the node's JSON, e.g.:
-   ```json
-   {"id":"L1_ENTRANCE","x":0.0,"y":0.0,"level":1,"heading":0}
-   ```
-   Easiest: run the included generator to make PNGs for **all** waypoints at once:
+
+1. Make a QR code for every point on the sample map:
    ```bash
    pip install "qrcode[pil]"
-   python3 make_qrs.py      # writes ./qr_codes/*.png
+   python3 make_qrs.py      # writes qr_codes/*.png
    ```
-   (Or any free QR generator / offline `qrencode -o entrance.png '<json>'`.)
-   Stick them on walls at roughly the grid spacing in `venue.json` (meters).
-2. Run app → point at the `L1_ENTRANCE` QR → it says *"Located… re-anchored"* and green
-   arrows appear pointing toward the nearest safe exit.
-3. Tap **Report Hazard** → mark `L1_EXIT_N` (North Exit) as on fire → watch the route
-   instantly re-compute toward the **West Exit** instead. That's the pitch moment.
-4. Walk to the next QR, scan it → position re-anchors (drift correction).
+   Print them and put them up at the positions in `venue.json`, which are in metres.
+2. Scan the `L1_ENTRANCE` code. Arrows point to the nearest safe exit.
+3. Tap **Report Hazard** and mark `L1_EXIT_N`, the north exit. The route changes to the west exit.
+4. Walk on and scan the next code. Your position is corrected each time you scan.
 
-## Files
-- `Models/` — `Waypoint`, `Edge`, `VenueGraph`, `HazardStore`
-- `Navigation/Pathfinder.swift` — hazard-aware A\* with a binary-heap priority queue
-- `AR/ARNavigationController.swift` — ARKit session + Vision QR scan + arrow rendering
-- `AR/AudioGuide.swift` — offline voice guidance
-- `Resources/venue.json` — the bundled venue map (edit this for your building)
+## Map your own building
 
-## Mapping your own building
-Edit `venue.json`: add a `waypoint` per junction/room/exit with real meter coordinates from
-a floor plan, connect them with `edges` (walkable distances). Mark exits with `"kind":"exit"`.
-Print a QR per waypoint. Done — no code changes needed.
+Edit [`venue.json`](DisasterAR/Resources/venue.json). Add a `waypoint` for each junction, room and exit with its position in metres, then join them with `edges`. Mark exits with `"kind": "exit"`. Print a code for each waypoint. The code doesn't need to change.
 
-## Known demo limitations (be honest in the pitch)
-- ARKit odometry drifts ~1m per 10–15m; QR re-scans at junctions correct it.
-- Heading alignment assumes the user faces the QR's `heading` at scan time. `.gravityAndHeading`
-  world alignment + compass improves this; a fuller version detects the QR's on-screen pose
-  to set an exact origin transform.
-- Simulator won't work — needs a physical ARKit device.
+## Limits
+
+- ARKit drifts by about 1 m for every 10 to 15 m walked. Scanning a code corrects it.
+- The app assumes you face the code straight on when you scan it, so a scan from the side turns the arrows.
+- The sample map is one floor with 10 points.
+
+## Layout
+
+```
+DisasterAR/
+  Models/        waypoints, building map, hazards
+  Navigation/    A* that avoids hazards
+  AR/            ARKit session, QR scanning, arrows, voice
+  Mesh/          hazard reports between phones
+  Resources/     venue.json, the building map
+make_qrs.py      prints a QR code for every waypoint
+project.yml      XcodeGen project
+```

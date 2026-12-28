@@ -4,6 +4,10 @@ Indoor evacuation for iPhone that works with no internet. Scan a printed QR code
 
 No Wi-Fi network, no mobile data, no beacons and no server.
 
+![Two maps of the sample building. From Room 204 the way out is the north exit. After a fire is reported there, the route changes to the west exit.](docs/reroute.svg)
+
+*The sample building, drawn from `venue.json` with the app's own rule: `python3 draw_map.py`.*
+
 ## How it works
 
 | Part | How | Runs on |
@@ -62,5 +66,6 @@ DisasterAR/
   Mesh/          hazard reports between phones
   Resources/     venue.json, the building map
 make_qrs.py      prints a QR code for every waypoint
+draw_map.py      draws the picture above from venue.json
 project.yml      XcodeGen project
 ```

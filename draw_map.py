@@ -21,7 +21,7 @@ FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', Poppins, 'Segoe UI'
 # where each label sits relative to its point: dx, dy, anchor
 LABELS = {
     "L1_ENTRANCE": (0, 34, "middle"), "L1_R201": (0, 34, "middle"), "L1_R204": (0, -24, "middle"),
-    "L1_WASH": (0, -22, "middle"), "L1_STAIR": (-6, -24, "middle"), "L1_EXIT_N": (0, -24, "middle"),
+    "L1_WASH": (0, -22, "middle"), "L1_STAIR": (-22, 5, "end"), "L1_EXIT_N": (0, -24, "middle"),
     "L1_EXIT_W": (0, 34, "middle"),
 }
 
